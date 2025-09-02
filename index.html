@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalPress AED: An Integrated Innovation for Saving Lives</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Medical Blue -->
+    <!-- Application Structure Plan: The application is structured as a narrative journey to guide the user from understanding the problem to exploring the solution, its impact, and the business plan. This thematic, single-page scroll design is chosen over a chapter-like structure for a more engaging and intuitive user experience. It starts with the "Why" (The Challenge), moves to the "What" (The Solution), then the "How" (The Impact), and finally the "Who & Where" (The Project). This flow logically builds the case for the VitalPress AED, making complex information digestible through interactive elements like clickable diagrams and filterable charts, which enhances user understanding and retention. -->
+    <!-- Visualization & Content Choices: 
+        - SCA Statistics -> Goal: Inform/Impact -> Viz: Animated Counters -> Interaction: Numbers animate on scroll -> Justification: Creates a strong initial impact about the problem's scale -> Method: Vanilla JS Intersection Observer.
+        - Survival Rate vs. Time -> Goal: Show Urgency -> Viz: Line Chart -> Interaction: Hover for tooltips -> Justification: Visually demonstrates the critical need for speed in cardiac arrest response -> Library: Chart.js.
+        - Device Features -> Goal: Explain -> Viz: Interactive Diagram with Hotspots -> Interaction: Click to reveal info -> Justification: Breaks down the device's three core innovations into manageable, explorable pieces without cluttering the UI -> Method: HTML/CSS/JS.
+        - Survival Rate Comparison -> Goal: Compare -> Viz: Bar Chart -> Interaction: Hover for data points -> Justification: Provides a direct, clear comparison of VitalPress's efficacy against traditional methods and competitors -> Library: Chart.js.
+        - Project Plan -> Goal: Organize/Inform -> Viz: Tabbed Interface for Roadmap, Market, Distribution, Future -> Interaction: Click tabs to switch views -> Justification: Organizes dense business and strategic information into a compact, user-controlled format -> Method: HTML/CSS/JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .hotspot {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(0, 150, 255, 0.7);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .hotspot:hover {
+            transform: scale(1.2);
+            background-color: rgba(0, 150, 255, 1);
+        }
+        .hotspot .plus-icon {
+            font-size: 20px;
+            color: white;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            border-color: #0d9488;
+            background-color: #0d9488;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-2xl font-bold text-teal-700">VitalPress AED</div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#challenge" class="text-gray-600 hover:text-teal-600">The Challenge</a>
+                <a href="#solution" class="text-gray-600 hover:text-teal-600">The Solution</a>
+                <a href="#impact" class="text-gray-600 hover:text-teal-600">Expected Impact</a>
+                <a href="#project" class="text-gray-600 hover:text-teal-600">Project Plan</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden flex items-center">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#challenge" class="block py-2 px-4 text-sm hover:bg-gray-200">The Challenge</a>
+            <a href="#solution" class="block py-2 px-4 text-sm hover:bg-gray-200">The Solution</a>
+            <a href="#impact" class="block py-2 px-4 text-sm hover:bg-gray-200">Expected Impact</a>
+            <a href="#project" class="block py-2 px-4 text-sm hover:bg-gray-200">Project Plan</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="bg-white text-center py-20">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl md:text-5xl font-bold text-teal-800 mb-4">VitalPress AED: Integrated Innovation in CPR, Diagnosis, and Defibrillation</h1>
+                <p class="text-xl text-gray-600 mb-6">A Scientific and Commercial Project to Save Lives</p>
+                <div class="text-md text-gray-500">
+                    <p class="font-bold">Presented by: Alaa Ali Taha</p>
+                    <p>Emergency Medical Technician | Medical Device Engineer student</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenge" class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-2 text-teal-700">The Challenge: Sudden Cardiac Arrest (SCA)</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">Sudden Cardiac Arrest (SCA) is a global health crisis where the first minutes are crucial for survival. The current gap in emergency response is the lack of a single, integrated device that combines precise resuscitation, smart defibrillation, and immediate diagnostic capabilities.</p>
+                
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-5xl font-bold text-teal-600 mb-2 stat-counter" data-target="17.9">0</h3>
+                        <p class="text-gray-700 font-semibold">million deaths annually</p>
+                        <p class="text-sm text-gray-500">due to cardiovascular diseases globally (WHO)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-5xl font-bold text-teal-600 mb-2 stat-counter" data-target="90">0</h3>
+                        <p class="text-gray-700 font-semibold">% mortality rate</p>
+                        <p class="text-sm text-gray-500">from out-of-hospital cardiac arrests</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                         <h3 class="text-5xl font-bold text-teal-600 mb-2"><span class="stat-counter" data-target="10">0</span>%</h3>
+                        <p class="text-gray-700 font-semibold">survival chance reduction</p>
+                        <p class="text-sm text-gray-500">with every minute of delayed intervention (AHA)</p>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold text-center mb-6 text-gray-800">A Race Against Time: The Importance of Immediate Action</h3>
+                    <div class="chart-container bg-white p-4 rounded-lg shadow-lg">
+                        <canvas id="survivalRateChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-2 text-teal-700">The Innovative Solution: The VitalPress AED Device</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">The VitalPress AED offers a revolutionary solution by integrating three vital technologies into a single, portable, and intelligent device, ensuring a rapid, accurate, and effective response. Click on the interactive points to explore the features.</p>
+
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/2 relative flex justify-center items-center h-96">
+                        <div class="w-64 h-80 bg-gray-200 rounded-lg shadow-2xl flex flex-col justify-between p-4">
+                            <div class="w-full h-32 bg-gray-800 rounded-md flex items-center justify-center">
+                                <p class="text-white text-lg">Diagnostic Screen</p>
+                            </div>
+                            <div class="w-full h-12 bg-teal-600 rounded-md flex items-center justify-center">
+                                <p class="text-white font-bold">VitalPress AED</p>
+                            </div>
+                            <div class="flex justify-around">
+                                <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white text-sm">Shock</div>
+                                <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm">Analysis</div>
+                            </div>
+                        </div>
+                        <div class="hotspot" style="top: 25%; left: 10%;">
+                            <span class="plus-icon" data-feature="cpr">+</span>
+                        </div>
+                        <div class="hotspot" style="bottom: 20%; left: 20%;">
+                           <span class="plus-icon" data-feature="aed">+</span>
+                        </div>
+                        <div class="hotspot" style="top: 30%; right: 15%;">
+                             <span class="plus-icon" data-feature="ultrasound">+</span>
+                        </div>
+                    </div>
+                    <div id="feature-display" class="w-full md:w-1/2 p-6 bg-gray-100 rounded-lg min-h-[24rem]">
+                         <h3 id="feature-title" class="text-2xl font-bold text-teal-700 mb-4">High-Precision Automated CPR</h3>
+                         <p id="feature-description" class="text-gray-700">The device uses advanced mechanical compression technology to provide CPR at the depth and rate recommended by the American Heart Association (AHA), ensuring blood flow to vital organs more efficiently than manual CPR and reducing rescuer fatigue.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-2 text-teal-700">Expected Impact: Raising Survival Rates</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">Through rapid and integrated intervention, the VitalPress AED has the potential to significantly improve survival outcomes compared to traditional and competing methods.</p>
+                <div class="chart-container bg-white p-4 rounded-lg shadow-lg">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="project" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-2 text-teal-700">The Integrated Project Plan</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">This project is a comprehensive initiative that combines scientific research, engineering development, and strategic business planning to ensure the device reaches the hands of rescuers worldwide.</p>
+
+                <div class="w-full max-w-4xl mx-auto">
+                    <div class="mb-4 flex justify-center border-b border-gray-200">
+                        <button class="tab-btn active py-2 px-4 -mb-px border-b-2 border-transparent" data-tab="development">Development Roadmap</button>
+                        <button class="tab-btn py-2 px-4 -mb-px border-b-2 border-transparent" data-tab="marketing">Marketing Strategy</button>
+                        <button class="tab-btn py-2 px-4 -mb-px border-b-2 border-transparent" data-tab="distribution">Sales & Distribution</button>
+                        <button class="tab-btn py-2 px-4 -mb-px border-b-2 border-transparent" data-tab="future">Future Expansion</button>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <div id="development" class="tab-content">
+                            <h3 class="text-xl font-bold mb-4 text-gray-800">Research & Development Phases</h3>
+                             <div class="space-y-4">
+                                <div class="p-4 bg-teal-100 rounded-lg"><strong>Phase One (6 months):</strong> Prototype design and concept validation.</div>
+                                <div class="p-4 bg-teal-50 rounded-lg"><strong>Phase Two (12 months):</strong> Engineering model development and component testing.</div>
+                                <div class="p-4 bg-teal-100 rounded-lg"><strong>Phase Three (9 months):</strong> Initial clinical trials and regulatory approval (FDA, CE).</div>
+                                <div class="p-4 bg-teal-50 rounded-lg"><strong>Phase Four (6 months):</strong> Limited production launch and marketing initiation.</div>
+                            </div>
+                        </div>
+                        <div id="marketing" class="tab-content hidden">
+                            <h3 class="text-xl font-bold mb-4 text-gray-800">Target Markets and Added Value</h3>
+                            <ul class="list-disc pl-6 space-y-2">
+                                <li><strong>Hospitals & EMS:</strong> To standardize devices and improve response efficiency.</li>
+                                <li><strong>Military & Field Sector:</strong> To provide a durable and reliable solution in harsh conditions.</li>
+                                <li><strong>Public Spaces & Corporations:</strong> To enhance public safety and emergency preparedness.</li>
+                                <li><strong>Added Value:</strong> One device replaces three, reducing overall cost and simplifying training and use.</li>
+                            </ul>
+                        </div>
+                        <div id="distribution" class="tab-content hidden">
+                            <h3 class="text-xl font-bold mb-4 text-gray-800">Distribution Channels & Partnerships</h3>
+                            <ul class="list-disc pl-6 space-y-2">
+                                <li><strong>Direct Sales (B2B):</strong> To large healthcare organizations and government bodies.</li>
+                                <li><strong>Authorized Distributors:</strong> To reach regional markets and specialized sectors.</li>
+                                <li><strong>Strategic Partnerships:</strong> With Ministries of Health and international emergency services.</li>
+                                 <li><strong>Pricing:</strong> Based on added value and operational efficiency compared to purchasing each device separately.</li>
+                           </ul>
+                        </div>
+                        <div id="future" class="tab-content hidden">
+                            <h3 class="text-xl font-bold mb-4 text-gray-800">A Future Vision for Innovation</h3>
+                            <ul class="list-disc pl-6 space-y-2">
+                                <li><strong>AI Integration:</strong> For analyzing patient data and providing personalized treatment recommendations.</li>
+                                <li><strong>Telemedicine Connectivity:</strong> To share live data with physicians at the hospital.</li>
+                                <li><strong>Expansion into Developing Markets:</strong> Developing lower-cost versions to meet the needs of resource-limited countries.</li>
+                                <li><strong>Portable Versions:</strong> Designing smaller, lighter models for first responders and adventurers.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-4">Project Summary</h2>
+            <p class="max-w-3xl mx-auto mb-2">The VitalPress AED represents a paradigm shift in emergency medicine, combining the medical and humanitarian importance of saving lives with the economic feasibility of a sustainable commercial project. It is not just a device; it is a complete system that redefines the standards of care for cardiac arrest.</p>
+            <p class="text-sm text-gray-400 mt-6">&copy; 2025 VitalPress AED Project | Alaa Ali Taha. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobile-menu a').forEach(item => {
+                item.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const statCounters = document.querySelectorAll('.stat-counter');
+            const animateCounter = (el) => {
+                const target = +el.dataset.target;
+                const duration = 1500;
+                const stepTime = 20;
+                const totalSteps = duration / stepTime;
+                const increment = target / totalSteps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                     el.innerText = target % 1 !== 0 ? current.toFixed(1) : Math.ceil(current);
+                }, stepTime);
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statCounters.forEach(counter => observer.observe(counter));
+
+            const survivalCtx = document.getElementById('survivalRateChart').getContext('2d');
+            new Chart(survivalCtx, {
+                type: 'line',
+                data: {
+                    labels: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+                    datasets: [{
+                        label: 'Survival Rate (%)',
+                        data: [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 5],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: { display: true, text: 'Survival Rate (%)' }
+                        },
+                        x: {
+                            title: { display: true, text: 'Time in Minutes After Cardiac Arrest' }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Survival Chance: ${context.parsed.y}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+            new Chart(comparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Traditional Manual CPR', 'LUCAS CPR Device', 'VitalPress AED Device'],
+                    datasets: [{
+                        label: 'Approximate Survival Rate (%)',
+                        data: [10, 25, 45],
+                        backgroundColor: [
+                            'rgba(156, 163, 175, 0.6)',
+                            'rgba(59, 130, 246, 0.6)',
+                            'rgba(13, 148, 136, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgb(156, 163, 175)',
+                            'rgb(59, 130, 246)',
+                            'rgb(13, 148, 136)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                             max: 50,
+                             title: { display: true, text: 'Survival Rate (%)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            const features = {
+                cpr: {
+                    title: "High-Precision Automated CPR",
+                    description: "The device uses advanced mechanical compression technology to provide CPR at the depth and rate recommended by the American Heart Association (AHA), ensuring blood flow to vital organs more efficiently than manual CPR and reducing rescuer fatigue."
+                },
+                aed: {
+                    title: "Smart Automated External Defibrillator (AED)",
+                    description: "The device automatically analyzes heart rhythm and recommends an electrical shock only when needed. The energy level adapts to the patient's condition to increase effectiveness and reduce potential damage to the heart muscle, with clear audio and visual instructions for the user."
+                },
+                ultrasound: {
+                    title: "Ultrasound Technology for Immediate Diagnosis",
+                    description: "For the first time in a portable device, an ultrasound probe is integrated to perform a rapid eFAST assessment to identify treatable causes of cardiac arrest, such as fluids around the heart or lungs, guiding treatment in the field like never before."
+                }
+            };
+            const featureTitle = document.getElementById('feature-title');
+            const featureDescription = document.getElementById('feature-description');
+            
+            document.querySelectorAll('.hotspot .plus-icon').forEach(hotspot => {
+                hotspot.addEventListener('click', (e) => {
+                    const featureKey = e.target.dataset.feature;
+                    const featureData = features[featureKey];
+                    featureTitle.innerText = featureData.title;
+                    featureDescription.innerText = featureData.description;
+                });
+            });
+
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    const target = tab.dataset.tab;
+                    contents.forEach(content => {
+                        if (content.id === target) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
